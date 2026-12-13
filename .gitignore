@@ -1,0 +1,21 @@
+# git-autosave base — secrets aur junk kabhi commit nahi
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+.venv/
+.venv-*/
+venv/
+*.log
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+auth.json
+auth-backup*.json
+.secrets/
+*.sqlite
+*.db-wal
+*.db-shm

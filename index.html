@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waqar Qureshi — Apps, interfaces & tools</title>
+<meta name="description" content="Selected apps, interfaces and automation tools built by Waqar Qureshi — Qur'anic Arabic learning, engineering resources, video automation and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f12'/><text x='50' y='68' font-size='48' font-family='Georgia' text-anchor='middle' fill='%23d9a05b'>W</text></svg>">
+<style>
+  :root{
+    --bg:#0b0f12;
+    --panel:#12181c;
+    --panel-2:#161d22;
+    --line:#222c32;
+    --text:#e9e4da;
+    --muted:#98a2a8;
+    --gold:#d9a05b;
+    --green:#0c3b2e;
+    --green-2:#0f4a39;
+    --radius:18px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,15,18,.78);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:20px;letter-spacing:.02em}
+  .mono-badge{
+    width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#1d262b,#101518);
+    border:1px solid var(--line);color:var(--gold);font-family:var(--serif);font-size:17px;
+  }
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-size:13px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--text);
+    transition:border-color .2s, background .2s;
+  }
+  .nav-cta:hover{border-color:var(--gold);background:rgba(217,160,91,.08)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:92px 0 56px;position:relative}
+  .hero:before{
+    content:"";position:absolute;inset:-20% 40% 40% -20%;
+    background:radial-gradient(closest-side,rgba(217,160,91,.10),transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow:before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(38px,6.2vw,76px);line-height:1.03;letter-spacing:-.02em;
+    max-width:16ch;
+  }
+  h1 em{font-style:italic;color:var(--gold)}
+  .hero p.lede{max-width:56ch;color:var(--muted);font-size:17.5px;margin-top:26px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.015);
+  }
+  .chip.live{color:#8fd6b0;border-color:rgba(143,214,176,.35)}
+
+  /* ---------- section heads ---------- */
+  section{padding:46px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:26px}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,34px);letter-spacing:-.01em}
+  .sec-head span{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- featured ---------- */
+  .featured{
+    display:grid;grid-template-columns:1.25fr 1fr;gap:0;
+    background:linear-gradient(160deg,#0d2a22,#0a1d18 55%,#0a1512);
+    border:1px solid #1c352c;border-radius:calc(var(--radius) + 6px);overflow:hidden;
+  }
+  .featured .shot{padding:26px;display:flex;align-items:center}
+  .featured .shot img{border-radius:12px;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .featured .body{padding:42px 42px 42px 20px;display:flex;flex-direction:column;justify-content:center}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8fd6b0;margin-bottom:14px}
+  .featured h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.08;letter-spacing:-.015em}
+  .featured p{color:#b9c9c2;font-size:15.5px;margin-top:16px;max-width:46ch}
+  .stat-row{display:flex;gap:26px;margin:24px 0 26px;flex-wrap:wrap}
+  .stat b{display:block;font-family:var(--serif);font-size:26px;color:#eaf3ee;font-weight:400}
+  .stat i{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7e968c}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;padding:11px 18px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);transition:transform .18s, background .18s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.solid{background:#e7dcc7;color:#0d1a15;border-color:transparent;font-weight:600}
+  .btn.ghost{color:#d7e5de}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .22s ease, border-color .22s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:#33424a}
+  .card .media{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .card .media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
+  .card:hover .media img{transform:scale(1.025)}
+  .card .pad{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:14.5px}
+  .card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px}
+  .card .stack{font-family:var(--mono);font-size:11px;color:#75838a;letter-spacing:.04em}
+  .card .go{font-size:12.5px;color:var(--gold);white-space:nowrap}
+  .span-7{grid-column:span 7}
+  .span-5{grid-column:span 5}
+  .span-4{grid-column:span 4}
+  .span-12{grid-column:span 12}
+  @media(max-width:900px){.span-7,.span-5,.span-4,.span-12{grid-column:span 12}}
+
+  /* phone mockup */
+  .phone-card .media{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#123a2d,#0a1310 70%);padding:26px 0 0;aspect-ratio:16/10;overflow:hidden}
+  .phone{
+    width:158px;border:7px solid #1e262a;border-radius:26px;overflow:hidden;
+    box-shadow:0 24px 50px -24px #000, 0 0 0 1px rgba(255,255,255,.06) inset;
+    transform:translateY(26px) rotate(-1.5deg);
+  }
+  .phone img{width:100%;height:auto;display:block}
+
+  /* status strip card */
+  .strip-card .media{aspect-ratio:auto;padding:26px 26px 22px;display:block;background:#0f1417}
+  .strip-card .media img{width:100%;height:auto;object-fit:initial;border-radius:8px;border:1px solid #243036;box-shadow:0 18px 40px -28px #000}
+
+  /* tool cards */
+  .tool{position:relative;background:linear-gradient(165deg,#141b20,#0f1417)}
+  .tool .media{
+    aspect-ratio:16/9;background:
+      radial-gradient(circle at 78% 22%,rgba(217,160,91,.14),transparent 55%),
+      repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.035) 23px 24px),
+      repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.035) 23px 24px),
+      #10171b;
+    display:flex;align-items:flex-end;padding:18px;border-bottom:1px solid var(--line);
+  }
+  .tool .media code{font-family:var(--mono);font-size:11.5px;color:#8fb3a4;line-height:1.9;white-space:pre-wrap}
+  .tool .media code b{color:var(--gold);font-weight:500}
+  .icon{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;background:#0f1518;margin-bottom:4px}
+  .icon svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* more list */
+  .more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .more a{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.012);
+    transition:border-color .2s,transform .2s;
+  }
+  .more a:hover{border-color:#33424a;transform:translateY(-2px)}
+  .more b{display:block;font-weight:500;font-size:14.5px}
+  .more i{font-style:normal;font-size:12.5px;color:var(--muted)}
+  .more span{color:var(--gold);font-size:16px}
+  @media(max-width:900px){.more{grid-template-columns:1fr}}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 0 60px;background:#090c0e}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+  .foot-grid h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;max-width:18ch}
+  .foot-links{display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--muted)}
+  .foot-links a:hover{color:var(--gold)}
+  .fineprint{margin-top:36px;font-family:var(--mono);font-size:11px;color:#5f6b71;letter-spacing:.04em}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .card:hover{transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mono-badge">W</span> Waqar Qureshi</a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#tools">Tools</a>
+      <a href="#more">More</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="eyebrow">Portfolio · 2026</div>
+    <h1>I build apps and tools that <em>actually get used.</em></h1>
+    <p class="lede">
+      Mechanical engineer by training, builder by habit. Arabic-learning readers, engineering storefronts,
+      video pipelines, desktop monitors — each one designed, built and shipped end to end.
+    </p>
+    <div class="hero-meta">
+      <span class="chip">Mechanical engineer · CAD / CAE</span>
+      <span class="chip">AI-assisted builds, human-reviewed</span>
+      <span class="chip live">Live demos below</span>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <div class="sec-head">
+      <h2>Featured build</h2>
+      <span>01 — Learning app</span>
+    </div>
+
+    <article class="featured reveal">
+      <div class="shot"><img src="assets/al-maidah.jpg" alt="Arabic Learning reader showing Surah Al-Ma'idah with the Word X-Ray panel"></div>
+      <div class="body">
+        <div class="tag">Arabic Learning · Qur'an reader</div>
+        <h3>Tap a word, see how it is built.</h3>
+        <p>
+          A word-by-word Qur'an reader for learning Arabic. Every one of the 2,804 words in
+          Surah Al-Ma'idah opens into prefix · root · suffix, with a curated meaning for all 422 roots.
+          One self-contained HTML file — works offline, on a phone, with the Uthmani script and font embedded.
+        </p>
+        <div class="stat-row">
+          <div class="stat"><b>120</b><i>ayat</i></div>
+          <div class="stat"><b>2,804</b><i>words</i></div>
+          <div class="stat"><b>422</b><i>roots</i></div>
+          <div class="stat"><b>0</b><i>net needed</i></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn solid" href="https://github.com/Waqar-q/arabic-learning" target="_blank" rel="noopener">View code ↗</a>
+          <a class="btn ghost" href="https://waqar-q.github.io/arabic-learning/" target="_blank" rel="noopener">Open the app ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head">
+      <h2>Apps &amp; interfaces</h2>
+      <span>02 — Shipped</span>
+    </div>
+    <div class="grid">
+
+      <article class="card span-7 reveal">
+        <div class="media"><img src="assets/curious-engineering.jpg" alt="Curious Engineering storefront"></div>
+        <div class="pad">
+          <h3>Curious Engineering — storefront</h3>
+          <p>A catalogue and checkout for engineering calculators and workbooks: product pages with scope, compatibility and previews, cart, payments and policies. Live and selling.</p>
+          <div class="foot">
+            <span class="stack">HTML · CSS · JS · Cloudflare Pages</span>
+            <a class="go" href="https://curious-engineering.pages.dev/" target="_blank" rel="noopener">Live site ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card phone-card span-5 reveal">
+        <div class="media">
+          <div class="phone"><img src="assets/wedding-mobile.jpg" alt="Wedding invitation on a phone"></div>
+        </div>
+        <div class="pad">
+          <h3>Wedding invitation</h3>
+          <p>A cinematic invitation with a 3D velvet curtain that opens in WebGL, countdown, events, gallery and WhatsApp RSVP — built mobile-first for two couples.</p>
+          <div class="foot">
+            <span class="stack">React · Vite · Three.js · GSAP</span>
+            <a class="go" href="https://github.com/Waqar-q/wedding-invitation" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card strip-card span-12 reveal">
+        <div class="media">
+          <img src="assets/statusbar.jpg" alt="Status bar strip showing CPU, RAM, disk and network">
+        </div>
+        <div class="pad">
+          <h3>Status bar — live system monitor</h3>
+          <p>A slim always-on strip for the desktop: CPU, RAM, disk, network, uptime and agent activity, fed by a tiny local Node service. Reads the machine directly — no cloud, no polling APIs.</p>
+          <div class="foot">
+            <span class="stack">Go · Node · vanilla JS</span>
+            <a class="go" href="https://github.com/Waqar-q/statusbar" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="tools" class="wrap">
+    <div class="sec-head">
+      <h2>Tools &amp; automation</h2>
+      <span>03 — Behind the scenes</span>
+    </div>
+    <div class="grid">
+
+      <article class="card tool span-4 reveal">
+        <div class="media"><code><b>$</b> orchestrator run person_replace
+  ├─ probe      ffprobe + scene detect
+  ├─ replace    Pruna body pass
+  ├─ face       HF GPU inswapper + CodeFormer
+  └─ <b>gate</b>       spend approval required</code></div>
+        <div class="pad">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>AI video orchestrator</h3>
+          <p>One pipeline for video jobs: probe, recolour, upscale, face-swap and render. Every paid provider sits behind an explicit spend gate, so nothing bills without approval.</p>
+          <div class="foot"><span class="stack">Python · ffmpeg · Pruna · HF Jobs</span><span class="go">Private</span></div>
+        </div>
+      </article>
+
+      <article class="card tool span-4 reveal">
+        <div class="media"><code><b>06:30</b> daily scan      142 roles
+  score    fit · stack · salary
+  tailor   resume per role
+  <b>gate</b>     approve → submit
+  log      application tracker</code></div>
+        <div class="pad">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div>
+          <h3>Job hunt engine</h3>
+          <p>Finds roles that match a mechanical + AI + code profile, scores the fit, tailors a parse-safe resume, fills the application and waits for a human yes before submitting.</p>
+          <div class="foot"><span class="stack">Python · CV tailoring · trackers</span><span class="go">Private</span></div>
+        </div>
+      </article>
+
+      <article class="card tool span-4 reveal">
+        <div class="media"><code><b>watch</b>  Drive inbox → job queue
+  pull   video → local workdir
+  run    pipeline → final file
+  push   upload + state.json
+  status one-screen CLI</code></div>
+        <div class="pad">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></div>
+          <h3>Drive video pipeline</h3>
+          <p>A Drive-to-Drive automation: watches an inbox folder, pulls new videos, runs them through the render pipeline and pushes results back — resumable, with one-screen status.</p>
+          <div class="foot"><span class="stack">Python · Google Drive API · OAuth</span><span class="go">Private</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="more" class="wrap">
+    <div class="sec-head">
+      <h2>Also built</h2>
+      <span>04 — Client &amp; lab work</span>
+    </div>
+    <div class="more">
+      <a href="https://github.com/Waqar-q/agent-work" target="_blank" rel="noopener"><span><b>Kahf Institute</b><i>Landing pages, enrol flow &amp; student dashboard</i></span><span>↗</span></a>
+      <a href="https://github.com/Waqar-q/agent-work" target="_blank" rel="noopener"><span><b>CAE Report Agent</b><i>Solver output → reviewable engineering report</i></span><span>↗</span></a>
+      <a href="https://github.com/Waqar-q/agent-work" target="_blank" rel="noopener"><span><b>Voice receptionist tests</b><i>Test harness for an AI phone agent</i></span><span>↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <h2>Building something and need a hand?</h2>
+      <div class="foot-links">
+        <a href="mailto:qurious.technologies@gmail.com">qurious.technologies@gmail.com</a>
+        <a href="https://github.com/Waqar-q" target="_blank" rel="noopener">github.com/Waqar-q ↗</a>
+        <a href="https://curious-engineering.pages.dev/" target="_blank" rel="noopener">curious-engineering.pages.dev ↗</a>
+      </div>
+    </div>
+    <div class="fineprint">Built and maintained on an Ubuntu VM, orchestrated with OpenCode agents. AI-assisted, human-reviewed.</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
