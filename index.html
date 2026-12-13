@@ -163,12 +163,12 @@
 
   /* more list */
   .more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .more a{
+  .more a, .more .more-item{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.012);
     transition:border-color .2s,transform .2s;
   }
-  .more a:hover{border-color:#33424a;transform:translateY(-2px)}
+  .more a:hover, .more .more-item:hover{border-color:#33424a;transform:translateY(-2px)}
   .more b{display:block;font-weight:500;font-size:14.5px}
   .more i{font-style:normal;font-size:12.5px;color:var(--muted)}
   .more span{color:var(--gold);font-size:16px}
@@ -279,7 +279,7 @@
           <p>A cinematic invitation with a 3D velvet curtain that opens in WebGL, countdown, events, gallery and WhatsApp RSVP — built mobile-first for two couples.</p>
           <div class="foot">
             <span class="stack">React · Vite · Three.js · GSAP</span>
-            <a class="go" href="https://github.com/Waqar-q/wedding-invitation" target="_blank" rel="noopener">Repo ↗</a>
+            <span class="go">Built for a private client</span>
           </div>
         </div>
       </article>
@@ -293,7 +293,7 @@
           <p>A slim always-on strip for the desktop: CPU, RAM, disk, network, uptime and agent activity, fed by a tiny local Node service. Reads the machine directly — no cloud, no polling APIs.</p>
           <div class="foot">
             <span class="stack">Go · Node · vanilla JS</span>
-            <a class="go" href="https://github.com/Waqar-q/statusbar" target="_blank" rel="noopener">Repo ↗</a>
+            <span class="go">Private · demo on request</span>
           </div>
         </div>
       </article>
@@ -359,9 +359,9 @@
       <span>04 — Client &amp; lab work</span>
     </div>
     <div class="more">
-      <a href="https://github.com/Waqar-q/agent-work" target="_blank" rel="noopener"><span><b>Kahf Institute</b><i>Landing pages, enrol flow &amp; student dashboard</i></span><span>↗</span></a>
-      <a href="https://github.com/Waqar-q/agent-work" target="_blank" rel="noopener"><span><b>CAE Report Agent</b><i>Solver output → reviewable engineering report</i></span><span>↗</span></a>
-      <a href="https://github.com/Waqar-q/agent-work" target="_blank" rel="noopener"><span><b>Voice receptionist tests</b><i>Test harness for an AI phone agent</i></span><span>↗</span></a>
+      <div class="more-item"><span><b>Kahf Institute</b><i>Landing pages, enrol flow &amp; student dashboard</i></span><span>↗</span></div>
+      <div class="more-item"><span><b>CAE Report Agent</b><i>Solver output → reviewable engineering report</i></span><span>↗</span></div>
+      <div class="more-item"><span><b>Voice receptionist tests</b><i>Test harness for an AI phone agent</i></span><span>↗</span></div>
     </div>
   </section>
 </main>

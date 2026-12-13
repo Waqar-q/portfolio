@@ -2,7 +2,7 @@
 
 One-page portfolio of apps, interfaces and automation tools I have built and shipped.
 
-**Live:** https://waqar-q.github.io/portfolio/ (after Pages is enabled)
+**Live:** https://waqar-q.github.io/portfolio/
 
 ## What is inside
 - `index.html` — the whole site (no build step, no framework, no external fonts)
